@@ -84,7 +84,7 @@
         .slideshow-container {
             position: relative;
             width: 100%;
-            height: 500px;
+            height: 730px;
             overflow: hidden;
             transition: opacity 0.5s ease, all 0.5s ease;
         }
