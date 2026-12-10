@@ -12,13 +12,13 @@
 
     <style>
         .hover-grow {
-    display: inline-block;
-}
+            display: inline-block;
+        }
 
-.hover-grow:hover {
-    transform: scale(1.05);
-    transition: transform 0.3s ease-in-out;
-}
+        .hover-grow:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
         .dropdown-content {
             display: none;
             position: absolute;
@@ -33,8 +33,8 @@
             color: white;
         }
         .hover-underline:hover {
-    text-decoration: underline; /* Menampilkan underline saat hover */
-}
+            text-decoration: underline;
+        }
         /* CSS untuk navbar normal */
         header.sticky {
             transition: all 0.5s ease-in-out;
@@ -52,16 +52,16 @@
         }
 
         header.shrink img {
-            height: 60px; /* Ubah ukuran logo */
-            width: 200px; /* Ubah ukuran logo */
+            height: 60px;
+            width: 200px;
         }
 
         header.shrink .text-lg {
-            font-size: 1rem; /* Ubah ukuran font */
+            font-size: 1rem;
         }
 
         header.shrink .inconsolata-font {
-            font-size: 1rem; /* Ubah ukuran font */
+            font-size: 1rem;
         }
 
         header.sticky img {
@@ -167,6 +167,17 @@
             transition: transform 2s ease, box-shadow 2s ease;
         }
 
+        /* Animasi floating untuk gambar profil */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
         .card-transition:hover {
             transform: translateY(-10px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -196,143 +207,99 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
         }
+
+        /* New styles for aligned layout */
+        .main-content-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .profile-image-container {
+            width: 90%;
+            max-width: 565px;
+            margin: 0 auto;
+        }
+        .profile-image {
+            width: 100%;
+            height: auto;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+        }
+        .content-box {
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .profile-image {
+                max-height: 300px;
+            }
+        }
     </style>
 <body class="font-sans" onclick="closeAllDropdowns(event)">
-    <header class="sticky top-0 z-50 border-b bg-white">
-        <div class="container mx-auto flex justify-between items-center py-4">
-            <div class="flex items-center">
-                <a href="/" onclick="refreshPage(event)">
-                    <img src="img/logo-pemkot.png" alt="Logo TAPEM" class="h-20 w-80 mr-4" />
-                </a>
-                <script>
-                    function refreshPage(event) {
-    event.preventDefault();
-    window.location.href = "/"; // Arahkan ke beranda
-    window.scrollTo(0, 0); // Scroll ke bagian paling atas
-}
-                </script>
-            </div>
-            <div class="hidden md:flex items-center space-x-6 inconsolata-font">
-                <a class="text-black text-lg" href="/tentang">TENTANG</a>
-                <span class="text-lg">|</span>
-                <a class="text-black text-lg" href="/regulasi">REGULASI</a>
-                <span class="text-lg">|</span>
-                <a class="text-black text-lg" href="/kontak">KONTAK</a>
-            </div>
-            <div class="md:hidden flex items-center space-x-6 inconsolata-font">
-                <a class="text-black text-lg" href="/regulasi">REGULASI</a>
-                <span class="text-lg">|</span>
-                <a class="text-black text-lg" href="/kontak">KONTAK</a>
-                <div class="flex flex-col items-center">
-                    <a class="text-black text-lg flex items-center" href="#">SLIDESHOW</a>
-                    <label class="relative inline-flex items-center cursor-pointer mt-2">
-                        <input checked class="sr-only peer no-outline" id="slideshowToggleMobile" onclick="toggleSlideshowMobile()" type="checkbox" />
-                        <div class="w-12 h-7 bg-gray-200 rounded-full peer peer-focus:ring-0 dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-gray-600 peer-checked:bg-[#760000]"></div>
-                    </label>
-                </div>
-            </div>
-        </div>
-        <nav class="bg-[#FEFF01] border-t border-b border-gray-600">
-            <div class="container mx-auto flex justify-between items-center py-3">
-                <div class="flex items-center space-x-6 inconsolata-font">
-                    <div class="relative">
-                        <button class="text-black text-lg" onclick="toggleDropdown(event, 'profilDropdown')">PROFIL <i class="fas fa-caret-down"></i></button>
-                        <div class="absolute bg-gray-800 shadow-lg mt-3 group-hover:block dropdown-content min-w-[200px]" id="profilDropdown">
-                            <ul class="py-2 text-sm">
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/strukturorganisasi">STRUKTUR ORGANISASI</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/sdm">SDM</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/visi-misi">VISI DAN MISI</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/tugas-fungsi">TUGAS DAN FUNGSI</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="relative">
-                        <button class="text-black text-lg" onclick="toggleDropdown(event, 'programDropdown')">PROGRAM & KEGIATAN <i class="fas fa-caret-down"></i></button>
-                        <div class="absolute bg-gray-800 shadow-lg mt-3 dropdown-content min-w-[250px]" id="programDropdown">
-                            <ul class="py-2 text-sm">
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/pembinaan-administrasi-kecamatan-dan-kelurahan">PEMBINAAN ADMINISTRASI KECAMATAN DAN KELURAHAN</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="evaluasi-kinerja-kecamatan-dan-kelurahan">EVALUASI KINERJA KECAMATAN DAN KELURAHAN</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/fasilitasi-pengumuman-relaas">FASILITASI PENGUMUMAN RELAAS</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/pelayanan-terpadu-akhir-pekan-dan-malam-hari">PELAYANAN TERPADU AKHIR PEKAN DAN MALAM HARI</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/penamaan-dan-pendataan-rupa-bumi">PENAMAAN DAN PENDATAAN RUPA BUMI</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="relative">
-                        <button class="text-black text-lg" onclick="toggleDropdown(event, 'informasiDropdown')">INFORMASI & LAYANAN <i class="fas fa-caret-down"></i></button>
-                        <div class="absolute bg-gray-800 shadow-lg mt-3 dropdown-content min-w-[200px]" id="informasiDropdown">
-                            <ul class="py-2 text-sm">
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/berita">BERITA</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/e-magang">E-MAGANG</a></li>
-                                <li><a class="block px-4 py-3 hover:bg-[#FEFF01] hover:text-black" href="/daftar-kecamatan-kelurahan">DAFTAR KECAMATAN/KELURAHAN</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <i class="fas fa-envelope text-red-600 text-lg"></i>
-                    <a class="text-red-600 inconsolata-font text-lg hover-underline" href="mailto:tapemkotasmg@gmail.com">tapemkotasmg@gmail.com</a>
-                </div>
-            </div>
-        </nav>
-    </header>
+    @include('layouts.navbar2')
 </body>
-    <div class="bg-black text-white">
-        <div class="flex justify-between items-center p-4">
-            <div class="text-2xl font-bold andika-font ml-20">TENTANG</div>
-            <div class="flex items-center space-x-1 inconsolata-font ml-auto mr-44">
-                <span onclick="window.location.href='/'" class="cursor-pointer">BERANDA</span>
-                <i class="fas fa-chevron-right"></i>
-                <span>TENTANG</span>
+    <!-- Navbar judul halaman dengan desain baru -->
+    <div class="bg-gradient-to-r from-gray-900 to-black text-white">
+        <div class="flex justify-between items-center p-6">
+            <div class="text-2xl font-bold andika-font ml-20 flex items-center">
+                <div class="w-2 h-8 bg-gradient-to-b from-indigo-500 to-purple-600 mr-3"></div>
+                TENTANG
+            </div>
+            <div class="flex items-center space-x-2 inconsolata-font mr-40">
+                <span onclick="window.location.href='/'" class="cursor-pointer hover:text-indigo-300 transition duration-300">DASHBOARD</span>
+                <i class="fas fa-chevron-right text-indigo-400"></i>
+                <span class="text-indigo-300">TENTANG</span>
             </div>
         </div>
     </div>
-    <div class="flex items-center justify-center min-h-screen bg-cover bg-center" style="background-image: url('img/background3.png');">
-        <div class="p-28 rounded-lg max-w-6xl text-white">
-            <div class="custom-bg flex items-center justify-center min-h-screen">
-                <div class="bg-gray-800 bg-opacity-90 text-white inconsolata-font p-8 rounded-3xl max-w-5xl mx-auto">
-                    <!-- Container untuk gambar dan teks -->
-                    <div class="flex flex-col items-center">
-                        <!-- Gambar dengan corner radius 125 dan dimensi 447x298 -->
-                        <div class="overflow-hidden mb-8 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)]" style="width: 447px; height: 298px; border-radius: 125px;">
-                            <img alt="Portrait of Yoga Tamtomo, S.STP" class="w-full h-full object-cover" src="img/balkot-tentang.png"/>
-                        </div>
-                        <!-- Teks -->
-                        <div class="text-xl text-justify space-y-4">
-                            <p>
+    <div class="flex items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('img/rev-bg1.png');">
+        <div class="main-content-container">
+            <br>
+
+            <!-- Profile Section -->
+            <section id="profile">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+
+
+
+                </div>
+                <br>
+
+                <div class="profile-image-container slide-in">
+                    <div class="relative floating" style="position: relative; border-radius: 20px; padding: 4px; background: linear-gradient(to right, black, #ff0000); overflow: hidden;">
+                        <div class="absolute inset-0 bg-gradient-to-r from-rose-600/20 to-amber-500/20 rounded-xl blur-xl animate-pulse"></div>
+                        <img alt="Balai Kota Semarang" class="relative z-10 profile-image shadow-2xl rounded-lg" style="border-radius: 16px; width: 100%; height: auto;" src="img/balkot-tentang.png"/>
+                    </div>
+                </div>
+
+                <div class="content-box zoom-in">
+                    <div class="p-8 rounded-xl shadow-lg backdrop-filter blur-8px" style="background-color: rgba(0, 0, 0, 0.7); border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);">
+                        <h3 class="text-3xl md:text-4xl font-bold text-white mb-6 text-center">Tata Pemerintahan Kota Semarang</h3>
+                        <div class="space-y-6">
+                            <p class="text-white text-lg text-justify">
                                 Tata pemerintahan Kota Semarang adalah sistem pengelolaan administrasi dan layanan publik yang dijalankan oleh Pemerintah Kota Semarang guna memastikan kesejahteraan masyarakat serta pembangunan kota yang berkelanjutan. Pemerintahan ini dipimpin oleh Wali Kota dan Wakil Wali Kota, serta didukung oleh berbagai Organisasi Perangkat Daerah (OPD) yang bertugas mengatur berbagai sektor, seperti pelayanan masyarakat, infrastruktur, ekonomi, pendidikan, dan lingkungan.
                             </p>
-                            <p>
+                            <p class="text-white text-lg text-justify">
                                 Pemerintah Kota Semarang menerapkan prinsip transparansi, akuntabilitas, dan partisipasi publik dalam setiap kebijakan dan programnya. Berbagai inovasi digital juga terus dikembangkan untuk meningkatkan efisiensi pelayanan, seperti e-Government dan platform layanan online yang memudahkan warga dalam mengakses informasi serta mengurus administrasi pemerintahan.
                             </p>
-                            <p>
+                            <p class="text-white text-lg text-justify">
                                 Dengan semangat pembangunan yang inklusif dan berkelanjutan, tata pemerintahan Kota Semarang berupaya mewujudkan kota yang lebih maju, nyaman, dan berdaya saing tinggi di tingkat nasional maupun global.
                             </p>
                         </div>
                     </div>
                 </div>
-            </div>
+                <br>
+                <br>
+                <br>
+            </section>
         </div>
     </div>
-        <div class="flex justify-center items-center py-10 bg-black">
-         <div class="flex items-center mx-8">
-             <img alt="Semarang Kota logo and text" class="h-20" src="img/logo1.png"/>
-         </div>
-         <div class="flex items-center mx-8">
-             <img alt="Semarang Smart City logo and text" class="h-20" src="img/logo2.png"/>
-         </div>
-         <div class="flex items-center mx-8 bg-white text-black p-4">
-             <img alt="Satu Data Kota Semarang logo and text" class="h-20" src="img/logo3.png"/>
-         </div>
-         <div class="flex items-center mx-8">
-             <img alt="PPID logo and text" class="h-20" src="img/logo4.png"/>
-         </div>
-        </div>
-        <footer class="text-center py-4 bg-white text-black text-lg inconsolata-font">
-         <p>
-          © 2025 Bagian Tata Pemerintahan, Setda Kota Semarang All rights reserved
-         </p>
-        </footer>
+    @include('layouts.footer')
     <script>
          function changeSlide(n) {
                 slideIndex += n;
@@ -367,20 +334,52 @@
                 }
             }
 
-             // Mendapatkan elemen header
-        const header = document.querySelector('header');
+            // Mendapatkan elemen header
+            const header = document.querySelector('header');
 
-// Fungsi untuk menangani scroll
-function handleScroll() {
-    if (window.scrollY > 50) { // Ubah nilai 50 sesuai kebutuhan
-        header.classList.add('shrink');
-    } else {
-        header.classList.remove('shrink');
-    }
-}
+            // Fungsi untuk menangani scroll
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    header.classList.add('shrink');
+                } else {
+                    header.classList.remove('shrink');
+                }
+            }
 
-// Menambahkan event listener untuk scroll
-window.addEventListener('scroll', handleScroll);
+            // Menambahkan event listener untuk scroll
+            window.addEventListener('scroll', handleScroll);
+
+            // Animasi untuk elemen-elemen dengan kelas fade-in, slide-in, zoom-in
+            document.addEventListener('DOMContentLoaded', function() {
+                // Fungsi untuk mendeteksi elemen dalam viewport
+                function isInViewport(element) {
+                    const rect = element.getBoundingClientRect();
+                    return (
+                        rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+                        rect.bottom >= 0
+                    );
+                }
+
+                // Fungsi untuk menambahkan kelas visible pada elemen yang terlihat
+                function handleAnimation() {
+                    const fadeElements = document.querySelectorAll('.fade-in');
+                    const slideElements = document.querySelectorAll('.slide-in');
+                    const zoomElements = document.querySelectorAll('.zoom-in');
+                    const zoomOutElements = document.querySelectorAll('.zoom-out');
+
+                    [...fadeElements, ...slideElements, ...zoomElements, ...zoomOutElements].forEach(element => {
+                        if (isInViewport(element)) {
+                            element.classList.add('visible');
+                        }
+                    });
+                }
+
+                // Jalankan saat halaman dimuat
+                handleAnimation();
+
+                // Jalankan saat scroll
+                window.addEventListener('scroll', handleAnimation);
+            });
     </script>
 </body>
 </html>

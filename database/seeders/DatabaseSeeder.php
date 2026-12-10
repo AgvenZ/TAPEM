@@ -14,10 +14,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'admin',
-            'email' => 'admin@tapem.com',
-            'password' => Hash::make('admin123')
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@tapem.com'], // Cek apakah email ini sudah ada
+            [
+                'name' => 'admin',
+                'password' => Hash::make('admin123') // Jika ada, update passwordnya. Jika belum ada, buat baru.
+            ]
+        );
     }
 }

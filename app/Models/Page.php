@@ -14,11 +14,17 @@ class Page extends Model
         'title',
         'slug',
         'content',
-        'is_published'
+        'source_code',
+        'is_published',
+        'image_path',
+        'images',
+        'parent_page',
+        'order'
     ];
 
     protected $casts = [
-        'is_published' => 'boolean'
+        'is_published' => 'boolean',
+        'images' => 'array'
     ];
 
     protected static function boot()

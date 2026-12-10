@@ -13,6 +13,19 @@
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
+    <!-- Styles -->
+    <link href="{{ asset('css/auth.css') }}" rel="stylesheet">
+    
+    <!-- Dropdown Hover CSS -->
+    <style>
+        .navbar .nav-item.dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu {
+            margin-top: 0;
+        }
+    </style>
+
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
@@ -30,7 +43,52 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                        @php
+                            $mainPages = \App\Models\Page::whereNull('parent_page')
+                                ->where('is_published', true)
+                                ->orderBy('order')
+                                ->get();
+                        @endphp
+                        @foreach($mainPages as $mainPage)
+                            @php
+                                $subPages = \App\Models\Page::where('parent_page', $mainPage->title)
+                                    ->where('is_published', true)
+                                    ->orderBy('order')
+                                    ->get();
+                            @endphp
+                            @if($subPages->count() > 0)
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" aria-expanded="false">
+                                        @php
+                                            // Menghilangkan format tanggal dari judul
+                                            $mainTitle = preg_replace('/^\d{4}-\d{2}-\d{2}\s*\|\s*/', '', $mainPage->title);
+                                        @endphp
+                                        {{ $mainTitle }}
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        @foreach($subPages as $subPage)
+                                            <li><a class="dropdown-item" href="{{ route('pages.show', $subPage->slug) }}">
+                                                @php
+                                                    // Menghilangkan format tanggal dari judul
+                                                    $subTitle = preg_replace('/^\d{4}-\d{2}-\d{2}\s*\|\s*/', '', $subPage->title);
+                                                @endphp
+                                                {{ $subTitle }}
+                                            </a></li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                            @else
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('pages.show', $mainPage->slug) }}">
+                                        @php
+                                            // Menghilangkan format tanggal dari judul
+                                            $mainTitle = preg_replace('/^\d{4}-\d{2}-\d{2}\s*\|\s*/', '', $mainPage->title);
+                                        @endphp
+                                        {{ $mainTitle }}
+                                    </a>
+                                </li>
+                            @endif
+                        @endforeach
                     </ul>
 
                     <!-- Right Side Of Navbar -->
@@ -45,7 +103,7 @@
                             {{-- Remove register link --}}
                         @else
                             <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" aria-haspopup="true" aria-expanded="false" v-pre>
                                     {{ Auth::user()->name }}
                                 </a>
 

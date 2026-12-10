@@ -13,11 +13,14 @@ class News extends Model
         'title',
         'slug',
         'content',
-        'image',
-        'is_published'
+        'images',
+        'is_published',
+        'published_at'
     ];
 
     protected $casts = [
-        'is_published' => 'boolean'
+        'is_published' => 'boolean',
+        'images' => 'array',
+        'published_at' => 'datetime'
     ];
 }
